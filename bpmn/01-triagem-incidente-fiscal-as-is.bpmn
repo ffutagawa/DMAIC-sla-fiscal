@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="https://example.org/dmaic-sla-fiscal" exporter="Projeto DMAIC demonstrativo" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_1" name="Triagem de incidente fiscal (AS-IS)" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" name="Triagem de incidente fiscal (AS-IS)" isExecutable="false">
+    <bpmn:documentation>Estudo demonstrativo AS-IS. Cenário hipotético que resume a linha de base do projeto DMAIC.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="Solicitante (área fiscal)">
+        <bpmn:flowNodeRef>inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>abrir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>complementar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Service desk (N1)">
+        <bpmn:flowNodeRef>triar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Sustentação fiscal (N2)">
+        <bpmn:flowNodeRef>analisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_dados</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_cenario</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>diag_n2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_n2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Especialista ERP (N3)">
+        <bpmn:flowNodeRef>diag_n3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_n3</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="inicio" name="Falha fiscal identificada">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="abrir" name="Abrir chamado no formulário genérico">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="triar" name="Registrar e triar sem roteiro">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="analisar" name="Analisar o chamado">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_dados" name="Dados suficientes?">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="complementar" name="Complementar dados pedidos">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_cenario" name="Cenário tratado no N2?">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="diag_n2" name="Diagnosticar e restaurar o serviço">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fim_n2" name="Serviço restaurado">
+      <bpmn:incoming>f9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="diag_n3" name="Diagnosticar e restaurar o serviço">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fim_n3" name="Serviço restaurado">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="inicio" targetRef="abrir" />
+    <bpmn:sequenceFlow id="f2" sourceRef="abrir" targetRef="triar" />
+    <bpmn:sequenceFlow id="f3" name="Fila genérica" sourceRef="triar" targetRef="analisar" />
+    <bpmn:sequenceFlow id="f4" sourceRef="analisar" targetRef="g_dados" />
+    <bpmn:sequenceFlow id="f5" name="Não" sourceRef="g_dados" targetRef="complementar" />
+    <bpmn:sequenceFlow id="f6" sourceRef="complementar" targetRef="analisar" />
+    <bpmn:sequenceFlow id="f7" name="Sim" sourceRef="g_dados" targetRef="g_cenario" />
+    <bpmn:sequenceFlow id="f8" name="Sim" sourceRef="g_cenario" targetRef="diag_n2" />
+    <bpmn:sequenceFlow id="f9" sourceRef="diag_n2" targetRef="fim_n2" />
+    <bpmn:sequenceFlow id="f10" name="Não: reatribuir" sourceRef="g_cenario" targetRef="diag_n3" />
+    <bpmn:sequenceFlow id="f11" sourceRef="diag_n3" targetRef="fim_n3" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">
+        <dc:Bounds x="30" y="110" width="1260" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="60" y="110" width="1230" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="60" y="250" width="1230" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="60" y="390" width="1230" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="60" y="530" width="1230" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio">
+        <dc:Bounds x="102" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="abrir_di" bpmnElement="abrir">
+        <dc:Bounds x="215" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="triar_di" bpmnElement="triar">
+        <dc:Bounds x="215" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="analisar_di" bpmnElement="analisar">
+        <dc:Bounds x="445" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_dados_di" bpmnElement="g_dados" isMarkerVisible="true">
+        <dc:Bounds x="675" y="435" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="complementar_di" bpmnElement="complementar">
+        <dc:Bounds x="625" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_cenario_di" bpmnElement="g_cenario" isMarkerVisible="true">
+        <dc:Bounds x="835" y="435" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="diag_n2_di" bpmnElement="diag_n2">
+        <dc:Bounds x="965" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_n2_di" bpmnElement="fim_n2">
+        <dc:Bounds x="1192" y="442" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="diag_n3_di" bpmnElement="diag_n3">
+        <dc:Bounds x="965" y="565" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_n3_di" bpmnElement="fim_n3">
+        <dc:Bounds x="1192" y="582" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="138" y="180" />
+        <di:waypoint x="215" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="290" y="215" />
+        <di:waypoint x="290" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="365" y="320" />
+        <di:waypoint x="410" y="320" />
+        <di:waypoint x="410" y="460" />
+        <di:waypoint x="445" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="372" y="356" width="104" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="595" y="460" />
+        <di:waypoint x="675" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="700" y="435" />
+        <di:waypoint x="700" y="215" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="708" y="314" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="625" y="180" />
+        <di:waypoint x="520" y="180" />
+        <di:waypoint x="520" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="725" y="460" />
+        <di:waypoint x="835" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="764" y="436" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="885" y="460" />
+        <di:waypoint x="965" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="908" y="436" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1115" y="460" />
+        <di:waypoint x="1192" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="860" y="485" />
+        <di:waypoint x="860" y="600" />
+        <di:waypoint x="965" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868" y="508" width="120" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1115" y="600" />
+        <di:waypoint x="1192" y="600" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

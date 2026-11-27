@@ -1,0 +1,162 @@
+{
+  "define": {
+    "atrasos_total_painel": 12,
+    "atrasos_fiscal_painel": 8,
+    "sla_fiscal_painel": 0.7778,
+    "sla_outros_modulos_painel": 0.9259
+  },
+  "measure": {
+    "chamados": 72,
+    "atrasos": 15,
+    "sla": 0.7917,
+    "dpmo": 208333,
+    "nivel_sigma": 2.31,
+    "reabertura_7d": 0.1528,
+    "reabertura_atrasados": 0.4,
+    "reabertura_no_prazo": 0.0877,
+    "completude_dados_minimos": 0.5556,
+    "carta_p": {
+      "lc": 0.2083,
+      "lsc": 0.56,
+      "lic": 0.0,
+      "meses_fora": 0
+    },
+    "carta_i": {
+      "media": 71.9,
+      "lsc": 206.0,
+      "lic": 0.0,
+      "pontos_fora": 0,
+      "maior_sequencia": 6
+    },
+    "carta_mr": {
+      "media": 50.4,
+      "lsc": 164.8,
+      "pontos_fora": 1
+    }
+  },
+  "analyze": {
+    "atrasos_mesmo_sem_triagem": 10,
+    "parcela_devolucao_nos_atrasos": 0.6667,
+    "hipoteses": [
+      {
+        "id": "H1",
+        "hipotese": "Abertura sem dados mínimos aumenta o atraso",
+        "teste": "Fisher exato",
+        "evidencia": "incompletos: 43,8% (14/32) × completos: 2,5% (1/40)",
+        "p": 1.6809969090581285e-05,
+        "p_texto": "< 0,001",
+        "conclusao": "Confirmada"
+      },
+      {
+        "id": "H2",
+        "hipotese": "Reatribuições alongam a triagem",
+        "teste": "Spearman",
+        "evidencia": "ρ = 0,75",
+        "p": 4.7131533814566246e-14,
+        "p_texto": "< 0,001",
+        "conclusao": "Confirmada"
+      },
+      {
+        "id": "H3",
+        "hipotese": "Chamados incompletos demoram mais também depois da triagem",
+        "teste": "Mann-Whitney",
+        "evidencia": "medianas 78% × 34% do prazo",
+        "p": 1.6430285546419406e-07,
+        "p_texto": "< 0,001",
+        "conclusao": "Confirmada"
+      },
+      {
+        "id": "H4",
+        "hipotese": "Entre os incompletos, a devolução atrasa mais que as outras categorias",
+        "teste": "Fisher exato",
+        "evidencia": "devolução 52,6% (10/19) × outras 30,8% (4/13)",
+        "p": 0.28928785607196406,
+        "p_texto": "0,289",
+        "conclusao": "Não confirmada"
+      },
+      {
+        "id": "H5",
+        "hipotese": "Abertura fora do horário comercial aumenta o atraso",
+        "teste": "Fisher exato",
+        "evidencia": "fora do horário: 13,2% (5/38) × horário comercial: 29,4% (10/34)",
+        "p": 0.1451021747907551,
+        "p_texto": "0,145",
+        "conclusao": "Não confirmada"
+      },
+      {
+        "id": "H6",
+        "hipotese": "Abertura no início do mês (apuração fiscal) aumenta o atraso",
+        "teste": "Fisher exato",
+        "evidencia": "dias 1 a 5: 13,3% (2/15) × demais dias: 22,8% (13/57)",
+        "p": 0.7214818579809722,
+        "p_texto": "0,721",
+        "conclusao": "Não confirmada"
+      },
+      {
+        "id": "H7",
+        "hipotese": "O analista do N1 influencia a triagem",
+        "teste": "Kruskal-Wallis",
+        "evidencia": "geral p = 0,079; dentro de cada estrato p ≥ 0,67",
+        "p": 0.6737513328073275,
+        "p_texto": "0,674",
+        "conclusao": "Não confirmada"
+      }
+    ]
+  },
+  "improve": {
+    "completude_atual": 0.5556,
+    "completude_para_meta": 0.814,
+    "cenarios": [
+      {
+        "completude": 0.5556,
+        "sla_mediano": 0.7917,
+        "p5": 0.7917,
+        "p95": 0.7917,
+        "chance_meta": 0.0
+      },
+      {
+        "completude": 0.7,
+        "sla_mediano": 0.8472,
+        "p5": 0.8056,
+        "p95": 0.8889,
+        "chance_meta": 0.0374
+      },
+      {
+        "completude": 0.8,
+        "sla_mediano": 0.8889,
+        "p5": 0.8472,
+        "p95": 0.9306,
+        "chance_meta": 0.4484
+      },
+      {
+        "completude": 0.9,
+        "sla_mediano": 0.9306,
+        "p5": 0.8889,
+        "p95": 0.9722,
+        "chance_meta": 0.9349
+      },
+      {
+        "completude": 0.95,
+        "sla_mediano": 0.9583,
+        "p5": 0.9167,
+        "p95": 0.9861,
+        "chance_meta": 0.9962
+      },
+      {
+        "completude": 1.0,
+        "sla_mediano": 0.9722,
+        "p5": 0.9583,
+        "p95": 0.9861,
+        "chance_meta": 1.0
+      }
+    ]
+  },
+  "control": {
+    "sla_esperado_90": 0.9306,
+    "poder": {
+      "3": 0.545,
+      "4": 0.577,
+      "6": 0.779
+    }
+  }
+}

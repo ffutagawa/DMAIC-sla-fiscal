@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Project Charter · DMAIC: atrasos de SLA nos incidentes fiscais</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  :root { --navy: #0c1629; --ink: #142138; --muted: #4e6076; --line: #d6dfea; --paper: #f4f7fb; --mint: #79e7c5; --teal: #0b6b57; --mint-tint: #e3f6ef; --rust: #c24f1d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.4; }
+  header { background: var(--navy); color: white; padding: 6mm 7mm 5.5mm; border-radius: 3mm; margin-bottom: 5mm; }
+  header .eyebrow { color: var(--mint); font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 750; }
+  header h1 { margin: 1.5mm 0 1.2mm; font-size: 18pt; letter-spacing: -.03em; line-height: 1.12; }
+  header p { margin: 0; color: #c2d0e3; font-size: 9.4pt; }
+  section { break-inside: avoid; }
+  h2 { font-size: 11pt; margin: 4.2mm 0 1.8mm; padding-bottom: 1.2mm; border-bottom: 2px solid var(--ink); letter-spacing: -.01em; break-after: avoid; }
+  h2 span { color: var(--teal); margin-right: 2mm; }
+  p { margin: 0 0 2mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { text-align: left; padding: 1.5mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--paper); font-size: 7.8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .kv th { width: 32%; background: transparent; text-transform: none; letter-spacing: 0; font-size: 8.8pt; color: var(--ink); }
+  .goal { background: var(--mint-tint); border: 1px solid #b7e3d2; border-radius: 2mm; padding: 3mm 3.5mm; margin-bottom: 2mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  ul { margin: 0; padding-left: 4.5mm; }
+  li { margin-bottom: .8mm; }
+  .tag { display: inline-block; padding: .2mm 1.8mm; border-radius: 9mm; font-size: 7.6pt; font-weight: 700; white-space: nowrap; }
+  .done { background: var(--mint-tint); color: var(--teal); }
+  .plan { background: #edf1f6; color: var(--muted); }
+  .note { color: var(--muted); font-size: 8.2pt; }
+  .sipoc td { font-size: 8.3pt; }
+  .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; margin-top: 9mm; font-size: 8.4pt; color: var(--muted); }
+  .sign div { border-top: 1px solid var(--ink); padding-top: 1.5mm; }
+  a { color: #185482; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Project Charter · Lean Six Sigma · DMAIC</div>
+  <h1>Atrasos de SLA nos incidentes fiscais do ERP</h1>
+  <p>Fabrício Futagawa · Lean Six Sigma Yellow Belt · versão 1.0 · novembro de 2026 · estudo demonstrativo com dados fictícios</p>
+</header>
+
+<section>
+<h2><span>1</span>Identificação</h2>
+<table class="kv">
+  <tr><th>Patrocinador</th><td>Gerente de TI (papel fictício)</td></tr>
+  <tr><th>Líder do projeto</th><td>Analista de sustentação de TI, Lean Six Sigma Yellow Belt</td></tr>
+  <tr><th>Dono do processo</th><td>Responsável pelo processo de gestão de incidentes</td></tr>
+  <tr><th>Período</th><td>Define a Analyze em nov/2026 · piloto dez/2026 a fev/2027 · acompanhamento mar a mai/2027</td></tr>
+  <tr><th>Método</th><td>DMAIC, com dados de maio a outubro de 2026 como linha de base</td></tr>
+</table>
+</section>
+<section>
+<h2><span>2</span>Business case</h2>
+<p>O <a href="https://github.com/ffutagawa/Painel-incidentes-sla">Painel de Incidentes e SLA</a> mostrou que o módulo Fiscal concentrou 8 dos 12 atrasos de agosto a outubro de 2026, com 36 dos 90 incidentes. Um incidente fiscal atrasado trava emissão de notas, devoluções de mercadoria e a apuração de impostos. Além disso, chamados atrasados voltam mais: <b>40% deles foram reabertos em sete dias</b>, contra 8,8% dos resolvidos no prazo. Isso gera retrabalho para a sustentação e para a área fiscal.</p>
+</section>
+<section>
+<h2><span>3</span>Declaração do problema</h2>
+<p>De maio a outubro de 2026, <b>15 dos 72 incidentes fiscais (20,8%)</b> foram restaurados depois do prazo do SLA. O cumprimento ficou em 79,2% (2,3 sigma, 208.333 DPMO). O atraso aparece todos os meses, dentro dos limites da carta de controle. Trata-se de um problema do próprio processo, não de eventos isolados.</p>
+</section>
+<section>
+<h2><span>4</span>Meta e indicadores</h2>
+<div class="goal"><b>Meta SMART:</b> elevar o cumprimento do SLA dos incidentes fiscais de <b>79,2% para pelo menos 90%</b> ao fim de um piloto de três meses (dez/2026 a fev/2027), sem aumentar a reabertura em sete dias acima da linha de base de 15,3%.</div>
+<table>
+  <tr><th>Tipo</th><th>Indicador</th><th>Linha de base</th><th>Meta</th></tr>
+  <tr><td>Primário (Y)</td><td>Cumprimento do SLA fiscal</td><td>79,2%</td><td>≥ 90%</td></tr>
+  <tr><td>Entrada (X)</td><td>Chamados abertos com dados mínimos completos</td><td>55,6%</td><td>≥ 90%</td></tr>
+  <tr><td>Processo (X)</td><td>Reatribuições por chamado fiscal</td><td>Média 0,94</td><td>Média ≤ 0,5</td></tr>
+  <tr><td>Equilíbrio</td><td>Reabertura em sete dias</td><td>15,3%</td><td>≤ 15,3%</td></tr>
+</table>
+<p class="note" style="margin-top:1.5mm">As metas dos indicadores X foram definidas depois da fase Analyze, quando a completude da abertura se mostrou a principal causa dos atrasos.</p>
+</section>
+<section>
+<h2><span>5</span>Escopo</h2>
+<div class="grid2">
+  <div><b>Dentro</b>
+    <ul>
+      <li>Incidentes do módulo Fiscal: emissão de NF-e, integração fiscal e devolução fiscal.</li>
+      <li>Da abertura do chamado à restauração do serviço.</li>
+      <li>Formulário do portal, triagem no N1, roteamento e solução no N2/N3.</li>
+    </ul>
+  </div>
+  <div><b>Fora</b>
+    <ul>
+      <li>Outros módulos do ERP e requisições de serviço.</li>
+      <li>Mudanças de código no ERP (a validação na SEFAZ fica no backlog).</li>
+      <li>Revisão das metas de SLA por prioridade.</li>
+    </ul>
+  </div>
+</div>
+</section>
+<section>
+<h2><span>6</span>SIPOC</h2>
+<table class="sipoc">
+  <tr><th>Fornecedores</th><th>Entradas</th><th>Processo</th><th>Saídas</th><th>Clientes</th></tr>
+  <tr><td>Usuários da área fiscal e da logística</td><td>Chamado aberto no portal</td><td>1. Registrar o chamado</td><td>Serviço fiscal restaurado</td><td>Área fiscal</td></tr>
+  <tr><td>ERP e SEFAZ</td><td>Chave da NF-e, tipo de operação e mensagem de erro</td><td>2. Triar e priorizar no N1</td><td>Chamado encerrado com causa</td><td>Contabilidade</td></tr>
+  <tr><td>Service desk (N1)</td><td>Matriz de prioridade e catálogo</td><td>3. Encaminhar ao grupo resolvedor</td><td>Indicadores de SLA</td><td>Logística e faturamento</td></tr>
+  <tr><td>Sustentação fiscal (N2) e especialista ERP (N3)</td><td>Base de conhecimento</td><td>4. Diagnosticar e restaurar<br>5. Validar e encerrar</td><td>Artigo de conhecimento</td><td>Gestão de TI</td></tr>
+</table>
+</section>
+<section>
+<h2><span>7</span>Equipe</h2>
+<table>
+  <tr><th>Papel</th><th>Responsabilidade no projeto</th></tr>
+  <tr><td>Patrocinador (gerente de TI)</td><td>Aprovar o charter, remover barreiras e decidir sobre o piloto.</td></tr>
+  <tr><td>Líder (Yellow Belt)</td><td>Conduzir o DMAIC, analisar os dados e manter o A3 atualizado.</td></tr>
+  <tr><td>Coordenação do service desk</td><td>Ajustar o roteiro do N1 e acompanhar completude e reatribuições.</td></tr>
+  <tr><td>Analista fiscal (N2)</td><td>Definir os campos obrigatórios e as subcategorias, e escrever o artigo KCS.</td></tr>
+  <tr><td>Especialista ERP (N3)</td><td>Validar a regra de roteamento e apoiar o diagnóstico.</td></tr>
+  <tr><td>Representante da área fiscal</td><td>Trazer a voz do cliente e testar o novo formulário.</td></tr>
+</table>
+</section>
+<section>
+<h2><span>8</span>Cronograma DMAIC</h2>
+<table>
+  <tr><th>Fase</th><th>Período</th><th>Entregáveis</th><th>Status</th></tr>
+  <tr><td>Define</td><td>nov/2026</td><td>Charter, SIPOC, escopo e meta</td><td><span class="tag done">Concluída</span></td></tr>
+  <tr><td>Measure</td><td>nov/2026</td><td>Definições operacionais, qualidade dos dados, linha de base e cartas de controle</td><td><span class="tag done">Concluída</span></td></tr>
+  <tr><td>Analyze</td><td>nov/2026</td><td>Pareto, estratificação, Ishikawa, 5 porquês e sete testes de hipótese</td><td><span class="tag done">Concluída</span></td></tr>
+  <tr><td>Improve</td><td>dez/2026 a fev/2027</td><td>Piloto de S1 a S4, BPMN TO-BE e comparação com a linha de base</td><td><span class="tag plan">Planejada</span></td></tr>
+  <tr><td>Control</td><td>mar a mai/2027</td><td>Plano de controle, limites recalculados e entrega ao dono do processo</td><td><span class="tag plan">Planejada</span></td></tr>
+</table>
+</section>
+<section>
+<h2><span>9</span>Riscos e respostas</h2>
+<table>
+  <tr><th>Risco</th><th>Resposta</th></tr>
+  <tr><td>Usuários preenchem campos obrigatórios com dados inválidos para passar pelo formulário.</td><td>Validar formato e dígito verificador da chave da NF-e. Auditar uma amostra semanal de chamados.</td></tr>
+  <tr><td>Abrir o chamado fica mais trabalhoso e a área fiscal resiste.</td><td>Testar o formulário com a área fiscal antes do piloto. Medir o tempo de abertura.</td></tr>
+  <tr><td>Amostra pequena: ~12 chamados fiscais por mês.</td><td>Acompanhar indicadores de entrada (semanais) e manter três meses de acompanhamento após o piloto.</td></tr>
+  <tr><td>Melhora no SLA à custa de soluções apressadas.</td><td>Indicador de equilíbrio: reabertura em sete dias.</td></tr>
+</table>
+</section>
+<section>
+<h2><span>10</span>Premissas e restrições</h2>
+<ul>
+  <li>Os prazos de SLA por prioridade continuam os mesmos (P1 120, P2 240, P3 480 e P4 960 minutos corridos).</li>
+  <li>A ferramenta ITSM permite campos obrigatórios por categoria e regras de roteamento sem desenvolvimento.</li>
+  <li>Todos os dados, nomes e papéis deste documento são fictícios e servem como estudo de caso.</li>
+</ul>
+</section>
+<div class="sign">
+  <div>Patrocinador</div>
+  <div>Líder do projeto</div>
+  <div>Dono do processo</div>
+</div>
+</body>
+</html>

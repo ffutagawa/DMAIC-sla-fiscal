@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto DMAIC Lean Six Sigma: por que os incidentes fiscais de um ERP atrasam e o que mudar para elevar o SLA de 79% para 90%.">
+  <meta name="theme-color" content="#0c1629">
+  <title>DMAIC: atrasos de SLA nos incidentes fiscais | Fabrício Futagawa</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="https://github.com/ffutagawa" aria-label="Fabrício Futagawa no GitHub"><span class="mark">FF</span><span>Fabrício Futagawa<small>Lean Six Sigma · Governança de TI</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#define">Fases</a>
+        <a href="#arquivos">Arquivos</a>
+        <a href="https://github.com/ffutagawa/DMAIC-sla-fiscal">Repositório</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="case-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Localização"><a href="https://github.com/ffutagawa">Portfólio</a><span aria-hidden="true">/</span><span aria-current="page">Projeto DMAIC</span></nav>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow"><span class="rule"></span>Lean Six Sigma · DMAIC</p>
+            <h1>Por que os incidentes fiscais <em>atrasam?</em></h1>
+            <p class="lead">O painel de SLA apontou o módulo Fiscal como o maior foco de atrasos. Este estudo leva essa pergunta pelo DMAIC, da medição à causa raiz, e chega a uma proposta de piloto com plano de controle.</p>
+            <div class="actions">
+              <a class="button button-primary" href="documentos/A3-DMAIC-SLA-fiscal.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Relatório A3 (PDF)</a>
+              <a class="button button-ghost" href="https://github.com/ffutagawa/DMAIC-sla-fiscal/blob/main/analise/dmaic_sla_fiscal.ipynb">Notebook da análise</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Resumo dos resultados">
+            <div class="hero-stat"><b>79,2%</b><span>dos incidentes fiscais no prazo, de mai a out/2026 (57 de 72)</span></div>
+            <div class="hero-stat"><b>14<small>/15</small></b><span>dos atrasos foram de chamados abertos sem os dados mínimos</span></div>
+            <div class="hero-stat accent"><b>~93%</b><span>de SLA esperado se 90% dos chamados chegarem completos (simulação)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice"><div class="wrap"><p><strong>Estudo demonstrativo.</strong> Os dados são fictícios. As fases Improve e Control trazem propostas e uma simulação, porque o piloto ainda não foi executado.</p></div></div>
+
+    <div class="case-menu">
+      <nav class="wrap" aria-label="Fases do DMAIC">
+        <a href="#define"><span>D</span>Define</a><a href="#measure"><span>M</span>Measure</a><a href="#analyze"><span>A</span>Analyze</a><a href="#improve"><span>I</span>Improve</a><a href="#control"><span>C</span>Control</a><a href="#arquivos">Arquivos</a>
+      </nav>
+    </div>
+
+    <div class="wrap content">
+      <!-- DEFINE -->
+      <section class="phase" id="define">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">D</span><h2>Define</h2><p>Qual problema vale resolver e onde queremos chegar.</p></div>
+        <div class="two">
+          <div>
+            <p>O <a href="https://github.com/ffutagawa/Painel-incidentes-sla">Painel de Incidentes e SLA</a> analisou 90 incidentes de um ERP de agosto a outubro de 2026. O módulo Fiscal tinha 36 deles, mas concentrava <strong>8 dos 12 atrasos</strong>. Um incidente fiscal atrasado trava emissão de notas, devoluções e a apuração de impostos.</p>
+            <p>Para ter uma linha de base mais longa, a série foi ampliada para seis meses (maio a outubro): 72 incidentes fiscais, 12 por mês.</p>
+            <p class="goal"><b>Meta SMART.</b> Elevar o cumprimento do SLA dos incidentes fiscais de <strong>79,2% para pelo menos 90%</strong> ao fim de um piloto de três meses (dez/2026 a fev/2027), sem aumentar a reabertura em sete dias (linha de base 15,3%).</p>
+          </div>
+          <aside class="card">
+            <h3>Project Charter</h3>
+            <dl>
+              <dt>Escopo</dt><dd>Incidentes do módulo Fiscal, da abertura à restauração.</dd>
+              <dt>Fora do escopo</dt><dd>Outros módulos, requisições e mudança das metas de SLA.</dd>
+              <dt>CTQ</dt><dd>Restauração dentro do prazo da prioridade: P1 120, P2 240, P3 480 e P4 960 minutos.</dd>
+              <dt>Documento completo</dt><dd><a href="documentos/Project-Charter-DMAIC-SLA-fiscal.pdf">Project Charter em PDF</a>, com SIPOC, equipe, cronograma e riscos.</dd>
+            </dl>
+          </aside>
+        </div>
+        <figure>
+          <img src="imagens/01-pareto-modulos.png" width="2000" height="1040" loading="lazy" alt="Gráfico de Pareto dos atrasos por módulo. Fiscal tem 8 atrasos (67%), Estoque 2, Financeiro 1 e Vendas 1.">
+          <figcaption>O Fiscal responde por dois terços dos atrasos do painel. Por isso ele é o escopo do projeto.</figcaption>
+        </figure>
+      </section>
+
+      <!-- MEASURE -->
+      <section class="phase" id="measure">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">M</span><h2>Measure</h2><p>Como o processo se comporta hoje, com definições que não mudam de uma medição para outra.</p></div>
+        <div class="kpis">
+          <div class="kpi alert"><b>79,2%</b><span>no prazo (57 de 72)</span></div>
+          <div class="kpi"><b>2,3 σ</b><span>nível sigma de curto prazo</span></div>
+          <div class="kpi"><b>208.333</b><span>defeitos por milhão (DPMO)</span></div>
+          <div class="kpi"><b>55,6%</b><span>abertos com dados mínimos completos</span></div>
+          <div class="kpi"><b>15,3%</b><span>reabertos em 7 dias (40% entre os atrasados)</span></div>
+        </div>
+        <p style="margin-top:16px">Antes de medir, a base passou por nove checagens de consistência: datas, prazos, status e a conferência de que os 36 chamados vindos do painel continuam idênticos. Os números de agosto a outubro batem com o painel.</p>
+        <div class="figs">
+          <figure>
+            <img src="imagens/02-carta-p-mensal.png" width="2000" height="1000" loading="lazy" alt="Carta p da proporção de atrasos por mês. Linha central 20,8%, limite superior 56%. Todos os seis meses ficam dentro dos limites.">
+            <figcaption>Carta p: nenhum mês sai dos limites de controle.</figcaption>
+          </figure>
+          <figure>
+            <img src="imagens/03-carta-imr-consumo.png" width="2000" height="1320" loading="lazy" alt="Carta I-MR do consumo do prazo de cada incidente. Média 72%, limite superior 206%. Nenhum ponto passa do limite na carta I. Quinze pontos ficam acima de 100%.">
+            <figcaption>Carta I-MR: estável, mas com 15 chamados acima de 100% do prazo.</figcaption>
+          </figure>
+        </div>
+        <p class="callout"><strong>Estável, mas incapaz.</strong> O atraso aparece todos os meses, dentro dos limites. Ele vem de causas comuns, ou seja, do desenho do processo. Apagar incêndios não resolve: é preciso mudar o processo.</p>
+      </section>
+
+      <!-- ANALYZE -->
+      <section class="phase" id="analyze">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">A</span><h2>Analyze</h2><p>Onde estão os atrasos, o que eles têm em comum e quais causas os dados confirmam.</p></div>
+
+        <div class="figs">
+          <figure>
+            <img src="imagens/04-pareto-categorias.png" width="2000" height="1040" loading="lazy" alt="Pareto dos atrasos por categoria: devolução fiscal 10 (67%), integração fiscal 3 (20%) e emissão de NF-e 2 (13%).">
+            <figcaption>A devolução fiscal soma 10 dos 15 atrasos, com o mesmo volume das outras categorias.</figcaption>
+          </figure>
+          <figure>
+            <img src="imagens/05-decomposicao-atrasos.png" width="2000" height="1320" loading="lazy" alt="Barras empilhadas dos 15 incidentes atrasados, separando triagem e etapa seguinte como porcentagem do prazo. Em 10 deles, a etapa seguinte sozinha passa de 100%.">
+            <figcaption>Teste da hipótese do painel: a triagem explica só parte do atraso.</figcaption>
+          </figure>
+        </div>
+
+        <h3>O que os atrasados têm em comum</h3>
+        <p>O painel sugeria começar pela triagem. Mas, em <strong>10 dos 15 atrasos</strong>, o tempo depois da triagem já estoura o prazo sozinho. Era preciso achar algo que alongasse as duas etapas. A estratificação mostrou o que era: <strong>a completude da abertura</strong>.</p>
+        <figure>
+          <img src="imagens/06-estratificacao-dados-minimos.png" width="2000" height="980" loading="lazy" alt="À esquerda, 79% das devoluções, 38% das integrações e 17% das emissões chegam sem dados mínimos. À direita, atrasam 2,5% dos chamados completos (1 de 40) e 43,8% dos incompletos (14 de 32).">
+          <figcaption>Sem chave da NF-e, tipo de operação e mensagem de erro, o atraso sobe de 2,5% para 43,8%.</figcaption>
+        </figure>
+        <div class="figs">
+          <figure>
+            <img src="imagens/07-tempos-por-completude.png" width="2000" height="1000" loading="lazy" alt="Pontos de cada incidente. Triagem mediana de 16 minutos nos completos e 69,5 minutos nos incompletos. Etapa seguinte: 34% contra 78% do prazo.">
+            <figcaption>Sem dados mínimos, a triagem e o diagnóstico ficam mais longos.</figcaption>
+          </figure>
+          <figure>
+            <img src="imagens/08-reatribuicoes.png" width="2000" height="960" loading="lazy" alt="Proporção de atrasos por número de reatribuições: 0 = 2 de 37, 1 = 1 de 13, 2 = 5 de 13, 3 = 5 de 7, 4 = 2 de 2.">
+            <figcaption>Cada transferência entre filas aumenta a chance de atraso.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Não é a pessoa, é o processo</h3>
+        <p>À primeira vista, o Analista A parecia mais lento na triagem. Mas, pelo rodízio, ele recebeu 61% de chamados incompletos, contra 22% do Analista B. Comparando chamados parecidos, a diferença desaparece. É o efeito de mistura.</p>
+        <figure>
+          <img src="imagens/09-analistas-efeito-mistura.png" width="2200" height="980" loading="lazy" alt="Três painéis. Triagem mediana geral por analista: A 45,5, B 16,5, C 37 e D 22 minutos. Parcela de incompletos recebidos: A 61%, B 22%, C 56%, D 39%. Por tipo de chamado, as medianas dos analistas ficam próximas.">
+          <figcaption>Kruskal-Wallis: p = 0,079 no geral, mas p ≥ 0,67 comparando chamados do mesmo tipo.</figcaption>
+        </figure>
+
+        <h3>Hipóteses testadas</h3>
+        <p>Cada causa do Ishikawa virou uma hipótese. Como as amostras são pequenas e os tempos são assimétricos, os testes são não paramétricos. Com a correção de Bonferroni para sete testes, o nível por teste é 0,007.</p>
+        <div class="table-frame">
+          <table class="min-wide">
+            <thead><tr><th scope="col">Hipótese</th><th scope="col">Teste</th><th scope="col">Evidência</th><th scope="col">p</th><th scope="col">Resultado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">H1 · Abertura sem dados mínimos aumenta o atraso</th><td>Fisher exato</td><td>43,8% (14/32) × 2,5% (1/40)</td><td>&lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+              <tr><th scope="row">H2 · Reatribuições alongam a triagem</th><td>Spearman</td><td>ρ = 0,75</td><td>&lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+              <tr><th scope="row">H3 · Incompletos demoram mais também depois da triagem</th><td>Mann-Whitney</td><td>medianas 78% × 34% do prazo</td><td>&lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+              <tr><th scope="row">H4 · Entre os incompletos, a devolução atrasa mais</th><td>Fisher exato</td><td>52,6% (10/19) × 30,8% (4/13)</td><td>0,289</td><td><span class="tag no">Não confirmada</span></td></tr>
+              <tr><th scope="row">H5 · Abertura fora do horário comercial atrasa mais</th><td>Fisher exato</td><td>13,2% (5/38) × 29,4% (10/34)</td><td>0,145</td><td><span class="tag no">Não confirmada</span></td></tr>
+              <tr><th scope="row">H6 · Início do mês (apuração) atrasa mais</th><td>Fisher exato</td><td>13,3% (2/15) × 22,8% (13/57)</td><td>0,721</td><td><span class="tag no">Não confirmada</span></td></tr>
+              <tr><th scope="row">H7 · O analista do N1 influencia a triagem</th><td>Kruskal-Wallis</td><td>geral p = 0,079; dentro de cada tipo p ≥ 0,67</td><td>0,674</td><td><span class="tag no">Não confirmada</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px">H4 mostra que a devolução atrasa mais porque <strong>chega incompleta com mais frequência</strong> (79% contra 17% a 38%), e não por ser uma categoria mais difícil. Quando chegou completa, nenhuma das 5 devoluções atrasou.</p>
+
+        <h3>Ishikawa e 5 porquês</h3>
+        <figure>
+          <div class="diagram-scroll"><img src="imagens/ishikawa.svg" width="1400" height="740" loading="lazy" alt="Diagrama de Ishikawa com seis categorias. Confirmadas pelos dados: chamado aberto sem dados mínimos e reatribuições entre filas. Descartadas: analista do N1, horário de abertura e início do mês. As demais estão a validar."></div>
+          <figcaption>Causas confirmadas, descartadas e a validar. As "a validar" vêm de observação simulada e não estão na base.</figcaption>
+        </figure>
+        <ol class="whys">
+          <li>O incidente fiscal atrasa porque a triagem <strong>e</strong> o diagnóstico demoram.<small>Dados: decomposição dos 15 atrasos</small></li>
+          <li>Demoram porque o chamado chega sem chave da NF-e, tipo de operação ou mensagem de erro, e circula entre filas.<small>Dados: H1, H2 e H3</small></li>
+          <li>Chega incompleto porque o formulário não exige esses campos, e a categoria "Devolução fiscal" mistura cenários diferentes.<small>Observação do processo (simulada)</small></li>
+          <li>Circula porque o N1 não tem roteiro e não há regra que leve a devolução direto ao N2 Fiscal.<small>Entrevistas com N1 e N2 (simuladas)</small></li>
+          <li>Não existem porque a oferta do catálogo foi desenhada para emissão de NF-e e nunca foi revisada para devoluções.<small>Revisão do catálogo (simulada)</small></li>
+        </ol>
+        <p class="callout"><strong>Causa raiz:</strong> o desenho da entrada do processo (formulário, categoria e roteamento) deixa o chamado de devolução chegar incompleto e sem destino certo.</p>
+      </section>
+
+      <!-- IMPROVE -->
+      <section class="phase" id="improve">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">I</span><h2>Improve</h2><p>Soluções que atacam a causa raiz e uma estimativa do efeito antes de investir no piloto.</p></div>
+        <div class="table-frame">
+          <table class="min-wide">
+            <thead><tr><th scope="col">#</th><th scope="col">Solução</th><th scope="col">Causa atacada</th><th scope="col">Impacto</th><th scope="col">Esforço</th><th scope="col">Decisão</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tag s">S1</span></td><th scope="row">Formulário fiscal com campos obrigatórios e validação da chave da NF-e (poka-yoke)</th><td>Abertura incompleta</td><td>Alto</td><td>Baixo</td><td>Piloto</td></tr>
+              <tr><td><span class="tag s">S2</span></td><th scope="row">Subcategorias de devolução: venda, compra e recusa de recebimento</th><td>Categoria genérica</td><td>Médio</td><td>Baixo</td><td>Piloto</td></tr>
+              <tr><td><span class="tag s">S3</span></td><th scope="row">Regra de roteamento: devolução completa vai direto ao N2 Fiscal</th><td>Reatribuições</td><td>Alto</td><td>Baixo</td><td>Piloto</td></tr>
+              <tr><td><span class="tag s">S4</span></td><th scope="row">Roteiro de triagem e artigo de conhecimento (KCS) para o N1</th><td>Falta de roteiro</td><td>Médio</td><td>Baixo</td><td>Piloto</td></tr>
+              <tr><td><span class="tag plan">S5</span></td><th scope="row">Treinamento fiscal para o N1</th><td>Conhecimento</td><td>Médio</td><td>Médio</td><td>Depois do piloto</td></tr>
+              <tr><td><span class="tag plan">S6</span></td><th scope="row">Validação automática da chave da NF-e na SEFAZ</th><td>Abertura incompleta</td><td>Alto</td><td>Alto</td><td>Backlog</td></tr>
+              <tr><td><span class="tag plan">S7</span></td><th scope="row">Ampliar a equipe N3</th><td>Capacidade</td><td>Baixo</td><td>Alto</td><td>Descartada</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Processo: antes e depois</h3>
+        <div class="process-box" data-process>
+          <div class="view-switch" role="group" aria-label="Visão do processo">
+            <button type="button" data-view="as-is" aria-controls="as-is" aria-pressed="false">AS-IS</button>
+            <button type="button" data-view="to-be" aria-controls="to-be" aria-pressed="true">TO-BE</button>
+          </div>
+          <figure class="diagram" id="as-is">
+            <div class="diagram-scroll"><img src="bpmn/01-triagem-incidente-fiscal-as-is.svg" width="1320" height="884" loading="lazy" alt="BPMN AS-IS com quatro raias: solicitante, N1, N2 e N3. Pontos de dor: formulário genérico, triagem sem roteiro, volta ao solicitante para pedir dados e reatribuição ao N3."></div>
+            <figcaption>AS-IS: os quatro pontos de dor confirmados na análise. <a href="bpmn/01-triagem-incidente-fiscal-as-is.bpmn" download>Baixar BPMN</a></figcaption>
+          </figure>
+          <figure class="diagram" id="to-be">
+            <div class="diagram-scroll"><img src="bpmn/02-triagem-incidente-fiscal-to-be.svg" width="1830" height="884" loading="lazy" alt="BPMN TO-BE com quatro raias: solicitante, portal ITSM, N1 e N2. O portal valida os campos obrigatórios e envia a devolução direto ao N2 Fiscal; os demais casos passam pela triagem com roteiro no N1."></div>
+            <figcaption>TO-BE: onde entra cada solução (S1 a S4). <a href="bpmn/02-triagem-incidente-fiscal-to-be.bpmn" download>Baixar BPMN</a> para abrir no Bizagi Modeler.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Quanto o SLA pode melhorar?</h3>
+        <p>Uma simulação de Monte Carlo (10.000 rodadas por cenário) faz parte dos chamados hoje incompletos chegar completa, com tempos sorteados entre os chamados completos da linha de base. A premissa é que um chamado completo no futuro se comporte como os completos de hoje.</p>
+        <figure>
+          <img src="imagens/10-simulacao-melhoria.png" width="2000" height="1040" loading="lazy" alt="Curva do SLA esperado em função da completude da abertura. Com 56% (hoje), 79,2%. Com 80%, cerca de 89%. Com 90%, cerca de 93%. Com 100%, cerca de 97%. A mediana passa de 90% a partir de cerca de 81% de completude.">
+          <figcaption>Estimativa, não resultado observado. A meta depende da adesão ao novo formulário.</figcaption>
+        </figure>
+        <div class="table-frame">
+          <table>
+            <thead><tr><th scope="col">Chamados completos</th><th scope="col">SLA esperado</th><th scope="col">90% das simulações</th><th scope="col">Chance de ≥ 90%</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">55,6% (hoje)</th><td>79,2%</td><td>79,2%</td><td>0%</td></tr>
+              <tr><th scope="row">70%</th><td>84,7%</td><td>80,6% a 88,9%</td><td>4%</td></tr>
+              <tr><th scope="row">80%</th><td>88,9%</td><td>84,7% a 93,1%</td><td>45%</td></tr>
+              <tr><th scope="row">90%</th><td>93,1%</td><td>88,9% a 97,2%</td><td>93%</td></tr>
+              <tr><th scope="row">100%</th><td>97,2%</td><td>95,8% a 98,6%</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CONTROL -->
+      <section class="phase" id="control">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">C</span><h2>Control</h2><p>Como saber cedo se o piloto funciona e como manter o ganho depois dele.</p></div>
+        <div class="table-frame">
+          <table class="min-wide">
+            <thead><tr><th scope="col">Indicador</th><th scope="col">Tipo</th><th scope="col">Meta</th><th scope="col">Frequência</th><th scope="col">Reação se sair da meta</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chamados fiscais com dados mínimos completos</th><td>Entrada (antecipa o resultado)</td><td>≥ 90%</td><td>Semanal</td><td>Abaixo de 90% por duas semanas: revisar o formulário e orientar os usuários</td></tr>
+              <tr><th scope="row">Reatribuições por chamado fiscal</th><td>Processo</td><td>Média ≤ 0,5</td><td>Semanal</td><td>Analisar os chamados reatribuídos e ajustar a regra de roteamento</td></tr>
+              <tr><th scope="row">Cumprimento do SLA fiscal</th><td>Resultado</td><td>≥ 90%</td><td>Mensal, com carta p</td><td>Mês acima do LSC: análise de causa em até 5 dias úteis</td></tr>
+              <tr><th scope="row">Consumo do prazo por chamado</th><td>Resultado</td><td>Sem pontos acima do LSC</td><td>Contínua, com carta I-MR</td><td>Ponto acima do LSC: revisar o chamado em 48 horas</td></tr>
+              <tr><th scope="row">Reabertura em 7 dias</th><td>Equilíbrio</td><td>≤ 15,3%</td><td>Mensal</td><td>Acima da linha de base: verificar se a pressa piorou a solução</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two" style="margin-top:20px">
+          <div>
+            <h3 style="margin-top:0">Tamanho do piloto</h3>
+            <p>Com cerca de 12 chamados fiscais por mês, três meses de piloto dão <strong>~55% de chance</strong> de o teste de Fisher confirmar uma melhoria para 93%. Com seis meses, a chance sobe para <strong>~78%</strong>.</p>
+            <p>Por isso, o plano prevê três meses de piloto e mais três de acompanhamento. Completude e reatribuições, que são medidas toda semana, mostram antes se o piloto está funcionando.</p>
+          </div>
+          <aside class="card">
+            <h3>Critérios de encerramento</h3>
+            <ol style="padding-left:18px">
+              <li>Seis meses seguidos com SLA ≥ 90% e completude ≥ 90%.</li>
+              <li>Melhoria confirmada contra a linha de base, com limites recalculados.</li>
+              <li>Reabertura igual ou menor que 15,3%.</li>
+              <li>Formulário, roteamento, KCS e BPMN publicados, com dono no catálogo.</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ARQUIVOS -->
+      <section class="phase" id="arquivos">
+        <div class="phase-head"><span class="phase-letter" aria-hidden="true">↓</span><h2>Arquivos</h2><p>Tudo o que foi usado no estudo, para revisar ou reaproveitar.</p></div>
+        <ul class="files">
+          <li><a href="documentos/A3-DMAIC-SLA-fiscal.pdf"><b>Relatório A3</b><span>O projeto inteiro em uma página, no formato do Lean.</span><small>PDF · A3</small></a></li>
+          <li><a href="documentos/Project-Charter-DMAIC-SLA-fiscal.pdf"><b>Project Charter</b><span>Problema, meta, escopo, SIPOC, equipe, cronograma e riscos.</span><small>PDF · 3 páginas</small></a></li>
+          <li><a href="https://github.com/ffutagawa/DMAIC-sla-fiscal/blob/main/analise/dmaic_sla_fiscal.ipynb"><b>Notebook da análise</b><span>Todas as fases, com código, gráficos e testes estatísticos.</span><small>Python · Jupyter</small></a></li>
+          <li><a href="planilha/DMAIC-SLA-fiscal.xlsx" download><b>Planilha de apoio</b><span>Base, Pareto, carta p, carta I-MR e plano de controle com fórmulas.</span><small>Excel</small></a></li>
+          <li><a href="bpmn/02-triagem-incidente-fiscal-to-be.bpmn" download><b>Modelos BPMN 2.0</b><span>AS-IS e TO-BE da triagem, importáveis no Bizagi Modeler.</span><small>BPMN · SVG</small></a></li>
+          <li><a href="dados/chamados_fiscais.csv" download><b>Base de dados</b><span>72 incidentes fiscais fictícios, com dicionário de dados.</span><small>CSV</small></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>Fabrício Futagawa</strong><span>Sustentação de TI · ITIL 4 · COBIT 2019 · Lean Six Sigma Yellow Belt</span></div>
+      <nav aria-label="Projetos relacionados">
+        <a href="https://github.com/ffutagawa/Painel-incidentes-sla">Painel de Incidentes e SLA</a>
+        <a href="https://ffutagawa.github.io/Portifolio-BPMN-Bizagi/">Portfólio BPMN</a>
+        <a href="https://github.com/ffutagawa/Projeto-governanca-ti">Governança de TI</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

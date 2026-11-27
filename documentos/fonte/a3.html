@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A3 · DMAIC: atrasos de SLA nos incidentes fiscais</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  :root {
+    --navy: #0c1629; --ink: #142138; --muted: #4e6076; --line: #d6dfea; --paper: #f4f7fb;
+    --mint: #79e7c5; --teal: #0b6b57; --rust: #c24f1d; --rust-tint: #fbe8df; --mint-tint: #e3f6ef;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 420mm; height: 297mm; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.38; background: white; }
+  header { background: var(--navy); color: white; padding: 7mm 12mm 6mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  header .eyebrow { color: var(--mint); font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 750; }
+  header h1 { margin: 1.5mm 0 1mm; font-size: 21pt; letter-spacing: -.03em; line-height: 1.1; }
+  header p { margin: 0; color: #c2d0e3; font-size: 10pt; }
+  header .meta { text-align: right; font-size: 8.6pt; color: #c2d0e3; border-left: 2px solid var(--mint); padding-left: 5mm; }
+  header .meta strong { color: white; display: block; font-size: 10pt; }
+  main { display: grid; grid-template-columns: 1fr 1.08fr 1.08fr; gap: 7mm; padding: 6mm 12mm 0; height: calc(297mm - 33mm - 9mm); }
+  .col { display: flex; flex-direction: column; gap: 3.6mm; min-width: 0; }
+  section h2 { font-size: 11pt; margin: 0 0 1.6mm; display: flex; gap: 2.4mm; align-items: center; letter-spacing: -.01em; }
+  section h2 span { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 1.6mm; background: var(--navy); color: var(--mint); font-size: 8.5pt; }
+  section h2 small { margin-left: auto; font-weight: 600; color: var(--muted); font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; }
+  p { margin: 0 0 1.4mm; }
+  a { color: #185482; }
+  .muted { color: var(--muted); }
+  img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 2mm; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin: 1.6mm 0 2mm; }
+  .kpi { border: 1px solid var(--line); border-radius: 2mm; padding: 1.8mm 2.2mm; background: var(--paper); }
+  .kpi b { display: block; font-size: 14.5pt; letter-spacing: -.03em; line-height: 1.15; }
+  .kpi small { color: var(--muted); font-size: 7.6pt; line-height: 1.2; display: block; }
+  .kpi.alert { background: var(--rust-tint); border-color: #efc2ad; }
+  .goal { background: var(--mint-tint); border: 1px solid #b7e3d2; border-radius: 2mm; padding: 2.4mm 3mm; }
+  .goal b { color: var(--teal); }
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+  th, td { text-align: left; padding: 1.1mm 1.4mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 7.6pt; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+  .tag { display: inline-block; padding: .2mm 1.6mm; border-radius: 9mm; font-size: 7.4pt; font-weight: 700; white-space: nowrap; }
+  .ok { background: var(--rust-tint); color: #8f3712; }
+  .no { background: #edf1f6; color: var(--muted); }
+  .s { background: var(--mint-tint); color: var(--teal); }
+  .why { counter-reset: w; list-style: none; padding: 0; margin: 0; }
+  .why li { counter-increment: w; position: relative; padding-left: 6.5mm; margin-bottom: 1mm; }
+  .why li::before { content: counter(w); position: absolute; left: 0; top: .2mm; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: #e6eef6; display: grid; place-items: center; font-size: 7pt; font-weight: 700; }
+  .root { border-left: 3px solid var(--rust); padding: 1.4mm 0 1.4mm 3mm; background: #fff8f5; margin-top: 1.6mm; }
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 7.6pt; margin-top: 1mm; }
+  .timeline div { padding: 1.2mm 1mm; border-right: 1px solid white; text-align: center; }
+  .timeline .h { background: #e6eef6; font-weight: 700; color: var(--muted); }
+  .bar-d { background: #c9d6e6; } .bar-i { background: #b7e3d2; } .bar-c { background: #d8ccef; }
+  .small { font-size: 8pt; }
+  footer { position: absolute; bottom: 4mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.6mm; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Relatório A3 · Lean Six Sigma · DMAIC</div>
+    <h1>Atrasos de SLA nos incidentes fiscais do ERP</h1>
+    <p>Por que 1 em cada 5 incidentes fiscais passa do prazo, e o que mudar na entrada do processo para chegar a 90%.</p>
+  </div>
+  <div class="meta"><strong>Fabrício Futagawa</strong>Lean Six Sigma Yellow Belt<br>Linha de base mai–out/2026 · versão nov/2026<br>Estudo demonstrativo, dados fictícios</div>
+</header>
+
+<main>
+  <div class="col">
+    <section>
+      <h2><span>1</span>Contexto <small>Define</small></h2>
+      <p>O <a href="https://github.com/ffutagawa/Painel-incidentes-sla">Painel de Incidentes e SLA</a> mostrou que o módulo Fiscal tinha 36 dos 90 incidentes de ago–out/2026, mas concentrava <b>8 dos 12 atrasos</b>. Atraso fiscal trava emissão de notas, devoluções e a apuração de impostos.</p>
+      <p class="muted small">Escopo: incidentes do módulo Fiscal, da abertura à restauração. Fora do escopo: outros módulos, requisições e mudança das metas de SLA.</p>
+    </section>
+    <section>
+      <h2><span>2</span>Situação atual <small>Measure</small></h2>
+      <div class="kpis">
+        <div class="kpi alert"><b>79,2%</b><small>no prazo<br>57 de 72</small></div>
+        <div class="kpi"><b>2,3 σ</b><small>208.333 DPMO</small></div>
+        <div class="kpi"><b>55,6%</b><small>abertos com dados mínimos</small></div>
+        <div class="kpi"><b>15,3%</b><small>reabertos em 7 dias</small></div>
+      </div>
+      <img src="../../imagens/02-carta-p-mensal.png" alt="Carta p mensal: todos os meses dentro dos limites de controle">
+      <p class="small" style="margin-top:1.6mm"><b>Processo estável, mas incapaz.</b> Nenhum mês sai dos limites da carta p (LC 20,8%, LSC 56,0%) e nenhum chamado passa do LSC da carta I. O atraso vem de causas comuns, ou seja, do desenho do processo.</p>
+    </section>
+    <section>
+      <h2><span>3</span>Meta</h2>
+      <div class="goal">Elevar o SLA dos incidentes fiscais de <b>79,2% para ≥ 90%</b> ao fim de um piloto de três meses (dez/2026 a fev/2027), <b>sem aumentar a reabertura</b> em sete dias (linha de base 15,3%).</div>
+    </section>
+    <section>
+      <h2>Onde estão os atrasos</h2>
+      <img src="../../imagens/04-pareto-categorias.png" alt="Pareto: a devolução fiscal responde por 10 dos 15 atrasos">
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2><span>4</span>Análise de causa <small>Analyze</small></h2>
+      <img src="../../imagens/06-estratificacao-dados-minimos.png" alt="Estratificação: 79% das devoluções chegam sem dados mínimos; sem dados, o atraso sobe de 2,5% para 43,8%">
+      <p class="small" style="margin-top:1.6mm">A devolução fiscal soma <b>10 dos 15 atrasos</b>. A hipótese inicial era a triagem, mas em <b>10 dos 15 atrasos</b> só a etapa seguinte já estoura o prazo. O que alonga as duas etapas é a falta de dados na abertura.</p>
+      <table>
+        <tr><th>Hipótese</th><th>Evidência</th><th>Resultado</th></tr>
+        <tr><td>H1 Sem dados mínimos atrasa mais</td><td>43,8% × 2,5% · p &lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+        <tr><td>H2 Reatribuições alongam a triagem</td><td>ρ = 0,75 · p &lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+        <tr><td>H3 Incompleto demora mais após a triagem</td><td>78% × 34% do prazo · p &lt; 0,001</td><td><span class="tag ok">Confirmada</span></td></tr>
+        <tr><td>H4 Devolução atrasa mais entre os incompletos</td><td>52,6% × 30,8% · p = 0,289</td><td><span class="tag no">Não confirmada</span></td></tr>
+        <tr><td>H5 Abertura fora do horário</td><td>p = 0,145</td><td><span class="tag no">Não confirmada</span></td></tr>
+        <tr><td>H6 Início do mês (apuração)</td><td>p = 0,721</td><td><span class="tag no">Não confirmada</span></td></tr>
+        <tr><td>H7 Analista do N1</td><td>efeito de mistura · p ≥ 0,67</td><td><span class="tag no">Não confirmada</span></td></tr>
+      </table>
+      <p class="muted small" style="margin-top:1.2mm">Fisher, Spearman, Mann-Whitney e Kruskal-Wallis. Bonferroni: α = 0,007 por teste.</p>
+    </section>
+    <section>
+      <h2><span>5</span>5 porquês</h2>
+      <ol class="why small">
+        <li>O chamado fiscal atrasa porque a triagem <b>e</b> o diagnóstico demoram.</li>
+        <li>Demoram porque o chamado chega sem chave da NF-e, tipo de operação ou erro, e circula entre filas.</li>
+        <li>Chega incompleto porque o formulário não exige esses campos e a categoria "Devolução" é genérica.</li>
+        <li>Circula porque o N1 não tem roteiro e não há regra que leve a devolução direto ao N2 Fiscal.</li>
+        <li>Não existem porque a oferta do catálogo foi desenhada para emissão de NF-e e não tem dono.</li>
+      </ol>
+      <div class="root small"><b>Causa raiz:</b> o desenho da entrada do processo (formulário, categoria e roteamento). O problema é o processo, não as pessoas. Os porquês 3 a 5 vêm de observação simulada.</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2><span>6</span>Contramedidas <small>Improve</small></h2>
+      <table>
+        <tr><th></th><th>Solução</th><th>Impacto</th><th>Esforço</th></tr>
+        <tr><td><span class="tag s">S1</span></td><td>Formulário fiscal com campos obrigatórios e validação da chave da NF-e (poka-yoke)</td><td>Alto</td><td>Baixo</td></tr>
+        <tr><td><span class="tag s">S2</span></td><td>Subcategorias de devolução: venda, compra e recusa</td><td>Médio</td><td>Baixo</td></tr>
+        <tr><td><span class="tag s">S3</span></td><td>Regra de roteamento: devolução completa vai direto ao N2 Fiscal</td><td>Alto</td><td>Baixo</td></tr>
+        <tr><td><span class="tag s">S4</span></td><td>Roteiro de triagem e artigo KCS para o N1</td><td>Médio</td><td>Baixo</td></tr>
+      </table>
+      <p class="muted small" style="margin-top:1.2mm">Depois do piloto: treinamento fiscal (S5). Backlog: validação automática na SEFAZ (S6). Descartada: ampliar o N3 (S7), porque não ataca a causa.</p>
+    </section>
+    <section>
+      <h2><span>7</span>Resultado esperado</h2>
+      <img src="../../imagens/10-simulacao-melhoria.png" alt="Simulação: SLA esperado sobe com a completude da abertura; com 90% de completude, cerca de 93%">
+      <p class="small" style="margin-top:1.6mm">Monte Carlo sobre a linha de base: com <b>90% dos chamados completos</b>, o SLA esperado é <b>93,1%</b> (90% das simulações entre 88,9% e 97,2%). A meta só é alcançada, na mediana, a partir de <b>~81% de completude</b>. É uma estimativa, não um resultado observado.</p>
+    </section>
+    <section>
+      <h2><span>8</span>Implantação e controle <small>Control</small></h2>
+      <div class="timeline">
+        <div class="h">nov</div><div class="h">dez</div><div class="h">jan</div><div class="h">fev</div><div class="h">mar</div><div class="h">abr</div><div class="h">mai</div>
+        <div class="bar-d">D·M·A</div><div class="bar-i" style="grid-column: span 3">Piloto S1–S4 + carta p</div><div class="bar-c" style="grid-column: span 3">Acompanhamento e handover</div>
+      </div>
+      <table style="margin-top:1.8mm">
+        <tr><th>Indicador</th><th>Meta</th><th>Frequência</th></tr>
+        <tr><td>Chamados com dados mínimos completos (antecipa o resultado)</td><td>≥ 90%</td><td>Semanal</td></tr>
+        <tr><td>Reatribuições por chamado fiscal</td><td>≤ 0,5</td><td>Semanal</td></tr>
+        <tr><td>SLA fiscal (carta p)</td><td>≥ 90%</td><td>Mensal</td></tr>
+        <tr><td>Reabertura em 7 dias (efeito colateral)</td><td>≤ 15,3%</td><td>Mensal</td></tr>
+      </table>
+      <p class="muted small" style="margin-top:1.2mm">Três meses de piloto dão ~55% de poder ao teste de Fisher. Com seis meses, ~78%. Por isso o encerramento acontece após o acompanhamento, com os limites recalculados.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <span>Dados fictícios, criados para estudo. Fases Improve e Control trazem propostas e simulação: o piloto ainda não foi executado.</span>
+  <span>Análise completa: analise/dmaic_sla_fiscal.ipynb · github.com/ffutagawa</span>
+</footer>
+</body>
+</html>

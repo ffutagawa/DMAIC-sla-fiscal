@@ -1,0 +1,73 @@
+id,fonte,modulo,categoria,prioridade,nivel,abertura_em,resolucao_em,mes_referencia,prazo_sla_min,tempo_restauracao_min,tempo_triagem_min,status_sla,reaberto_7d,dados_minimos,reatribuicoes,analista_n1
+INC-H001,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-05-01T18:45,2026-05-01T23:05,2026-05,480,260,29,No prazo,0,Completo,0,Analista A
+INC-H002,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-05-03T08:15,2026-05-03T10:48,2026-05,480,153,7,No prazo,1,Completo,0,Analista B
+INC-H003,ampliacao,Fiscal,Integração fiscal,P3,N2,2026-05-05T06:45,2026-05-05T11:43,2026-05,480,298,46,No prazo,0,Completo,2,Analista C
+INC-H004,ampliacao,Fiscal,Integração fiscal,P3,N1,2026-05-06T07:35,2026-05-06T09:19,2026-05,480,104,17,No prazo,0,Completo,0,Analista D
+INC-H005,ampliacao,Fiscal,Devolução fiscal,P2,N2,2026-05-09T07:10,2026-05-09T09:23,2026-05,240,133,27,No prazo,0,Completo,0,Analista A
+INC-H006,ampliacao,Fiscal,Integração fiscal,P3,N2,2026-05-09T12:10,2026-05-09T15:15,2026-05,480,185,9,No prazo,0,Completo,0,Analista B
+INC-H007,ampliacao,Fiscal,Devolução fiscal,P3,N3,2026-05-12T15:00,2026-05-13T02:16,2026-05,480,676,79,Atrasado,0,Incompleto,3,Analista C
+INC-H008,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-05-17T09:00,2026-05-17T11:12,2026-05,480,132,10,No prazo,0,Completo,0,Analista D
+INC-H009,ampliacao,Fiscal,Devolução fiscal,P3,N3,2026-05-17T11:20,2026-05-17T16:31,2026-05,480,311,44,No prazo,0,Incompleto,2,Analista A
+INC-H010,ampliacao,Fiscal,Integração fiscal,P1,N3,2026-05-18T09:05,2026-05-18T09:51,2026-05,120,46,12,No prazo,1,Completo,0,Analista B
+INC-H011,ampliacao,Fiscal,Devolução fiscal,P3,N2,2026-05-19T19:10,2026-05-20T02:39,2026-05,480,449,40,No prazo,0,Incompleto,2,Analista C
+INC-H012,ampliacao,Fiscal,Emissão de NF-e,P2,N2,2026-05-27T06:55,2026-05-27T08:06,2026-05,240,71,15,No prazo,0,Completo,0,Analista D
+INC-H013,ampliacao,Fiscal,Devolução fiscal,P3,N3,2026-06-02T16:30,2026-06-02T19:29,2026-06,480,179,36,No prazo,1,Incompleto,1,Analista A
+INC-H014,ampliacao,Fiscal,Devolução fiscal,P2,N2,2026-06-07T11:05,2026-06-07T12:34,2026-06,240,89,25,No prazo,0,Completo,0,Analista B
+INC-H015,ampliacao,Fiscal,Integração fiscal,P3,N2,2026-06-08T13:25,2026-06-08T21:30,2026-06,480,485,74,Atrasado,1,Incompleto,2,Analista C
+INC-H016,ampliacao,Fiscal,Devolução fiscal,P3,N2,2026-06-12T12:25,2026-06-12T18:44,2026-06,480,379,46,No prazo,0,Incompleto,1,Analista D
+INC-H017,ampliacao,Fiscal,Integração fiscal,P2,N3,2026-06-16T07:15,2026-06-16T10:45,2026-06,240,210,21,No prazo,0,Completo,1,Analista A
+INC-H018,ampliacao,Fiscal,Emissão de NF-e,P2,N1,2026-06-18T09:45,2026-06-18T12:16,2026-06,240,151,4,No prazo,0,Completo,0,Analista B
+INC-H019,ampliacao,Fiscal,Emissão de NF-e,P3,N3,2026-06-21T06:35,2026-06-21T11:28,2026-06,480,293,12,No prazo,0,Completo,1,Analista C
+INC-H020,ampliacao,Fiscal,Devolução fiscal,P3,N2,2026-06-22T06:50,2026-06-22T09:07,2026-06,480,137,10,No prazo,0,Completo,1,Analista D
+INC-H021,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-06-26T16:30,2026-06-26T20:48,2026-06,480,258,9,No prazo,0,Completo,0,Analista A
+INC-H022,ampliacao,Fiscal,Emissão de NF-e,P3,N2,2026-06-28T09:50,2026-06-28T13:20,2026-06,480,210,24,No prazo,0,Completo,1,Analista B
+INC-H023,ampliacao,Fiscal,Integração fiscal,P3,N2,2026-06-28T16:55,2026-06-29T00:19,2026-06,480,444,29,No prazo,1,Incompleto,1,Analista C
+INC-H024,ampliacao,Fiscal,Integração fiscal,P3,N3,2026-06-28T17:30,2026-06-29T00:36,2026-06,480,426,128,No prazo,0,Incompleto,2,Analista D
+INC-H025,ampliacao,Fiscal,Emissão de NF-e,P1,N3,2026-07-01T08:35,2026-07-01T12:13,2026-07,120,218,113,Atrasado,1,Completo,3,Analista A
+INC-H026,ampliacao,Fiscal,Emissão de NF-e,P4,N2,2026-07-05T15:55,2026-07-06T01:21,2026-07,960,566,35,No prazo,0,Completo,1,Analista B
+INC-H027,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-07-06T09:20,2026-07-06T17:39,2026-07,480,499,47,Atrasado,0,Incompleto,0,Analista C
+INC-H028,ampliacao,Fiscal,Integração fiscal,P3,N2,2026-07-07T09:35,2026-07-07T12:57,2026-07,480,202,27,No prazo,0,Completo,0,Analista D
+INC-H029,ampliacao,Fiscal,Devolução fiscal,P1,N3,2026-07-13T09:40,2026-07-13T11:29,2026-07,120,109,47,No prazo,0,Incompleto,1,Analista A
+INC-H030,ampliacao,Fiscal,Integração fiscal,P3,N1,2026-07-14T06:55,2026-07-14T09:21,2026-07,480,146,12,No prazo,0,Completo,0,Analista B
+INC-H031,ampliacao,Fiscal,Devolução fiscal,P1,N3,2026-07-15T17:00,2026-07-15T20:11,2026-07,120,191,58,Atrasado,1,Incompleto,0,Analista C
+INC-H032,ampliacao,Fiscal,Emissão de NF-e,P3,N1,2026-07-16T08:35,2026-07-16T11:03,2026-07,480,148,9,No prazo,0,Completo,0,Analista D
+INC-H033,ampliacao,Fiscal,Devolução fiscal,P1,N3,2026-07-18T11:10,2026-07-18T15:15,2026-07,120,245,116,Atrasado,0,Incompleto,3,Analista A
+INC-H034,ampliacao,Fiscal,Integração fiscal,P1,N3,2026-07-20T08:20,2026-07-20T09:10,2026-07,120,50,16,No prazo,0,Completo,0,Analista B
+INC-H035,ampliacao,Fiscal,Integração fiscal,P4,N2,2026-07-20T11:25,2026-07-20T22:03,2026-07,960,638,30,No prazo,0,Completo,2,Analista C
+INC-H036,ampliacao,Fiscal,Devolução fiscal,P3,N3,2026-07-22T09:10,2026-07-22T19:34,2026-07,480,624,90,Atrasado,0,Incompleto,2,Analista D
+INC-0001,painel,Fiscal,Emissão de NF-e,P1,N3,2026-08-01T07:45,2026-08-01T09:09,2026-08,120,84,6,No prazo,0,Completo,0,Analista A
+INC-0002,painel,Fiscal,Devolução fiscal,P3,N2,2026-08-01T16:45,2026-08-01T20:42,2026-08,480,237,17,No prazo,0,Completo,0,Analista B
+INC-0005,painel,Fiscal,Integração fiscal,P3,N2,2026-08-02T18:20,2026-08-02T21:36,2026-08,480,196,34,No prazo,0,Completo,1,Analista C
+INC-0006,painel,Fiscal,Emissão de NF-e,P2,N1,2026-08-05T09:50,2026-08-05T11:25,2026-08,240,95,16,No prazo,0,Completo,0,Analista D
+INC-0012,painel,Fiscal,Integração fiscal,P4,N2,2026-08-09T09:00,2026-08-09T19:09,2026-08,960,609,111,No prazo,0,Incompleto,2,Analista A
+INC-0015,painel,Fiscal,Devolução fiscal,P3,N3,2026-08-09T12:40,2026-08-10T00:58,2026-08,480,738,155,Atrasado,0,Incompleto,3,Analista B
+INC-0017,painel,Fiscal,Emissão de NF-e,P3,N1,2026-08-11T12:55,2026-08-11T19:05,2026-08,480,370,34,No prazo,1,Incompleto,0,Analista C
+INC-0020,painel,Fiscal,Integração fiscal,P3,N2,2026-08-14T16:50,2026-08-14T23:58,2026-08,480,428,70,No prazo,0,Incompleto,1,Analista D
+INC-0024,painel,Fiscal,Devolução fiscal,P2,N2,2026-08-16T17:05,2026-08-16T23:12,2026-08,240,367,116,Atrasado,1,Incompleto,3,Analista A
+INC-0026,painel,Fiscal,Emissão de NF-e,P1,N3,2026-08-19T13:00,2026-08-19T13:35,2026-08,120,35,7,No prazo,0,Completo,0,Analista B
+INC-0029,painel,Fiscal,Devolução fiscal,P2,N3,2026-08-24T09:20,2026-08-24T15:31,2026-08,240,371,97,Atrasado,1,Incompleto,2,Analista C
+INC-0030,painel,Fiscal,Integração fiscal,P3,N3,2026-08-24T11:35,2026-08-24T21:34,2026-08,480,599,223,Atrasado,0,Incompleto,4,Analista D
+INC-0033,painel,Fiscal,Devolução fiscal,P2,N2,2026-09-04T09:55,2026-09-04T15:31,2026-09,240,336,69,Atrasado,0,Incompleto,2,Analista A
+INC-0034,painel,Fiscal,Devolução fiscal,P4,N2,2026-09-04T13:55,2026-09-04T18:48,2026-09,960,293,42,No prazo,0,Incompleto,1,Analista B
+INC-0039,painel,Fiscal,Integração fiscal,P4,N3,2026-09-06T08:50,2026-09-07T09:10,2026-09,960,1460,501,Atrasado,1,Incompleto,4,Analista C
+INC-0037,painel,Fiscal,Devolução fiscal,P4,N2,2026-09-06T14:05,2026-09-06T21:50,2026-09,960,465,82,No prazo,0,Incompleto,2,Analista D
+INC-0040,painel,Fiscal,Integração fiscal,P2,N2,2026-09-07T15:50,2026-09-07T17:59,2026-09,240,129,24,No prazo,0,Incompleto,0,Analista A
+INC-0042,painel,Fiscal,Emissão de NF-e,P2,N1,2026-09-09T13:55,2026-09-09T15:06,2026-09,240,71,13,No prazo,0,Completo,0,Analista B
+INC-0047,painel,Fiscal,Emissão de NF-e,P2,N1,2026-09-18T09:30,2026-09-18T11:16,2026-09,240,106,12,No prazo,0,Completo,0,Analista C
+INC-0050,painel,Fiscal,Integração fiscal,P3,N2,2026-09-18T13:05,2026-09-18T20:08,2026-09,480,423,53,No prazo,0,Incompleto,2,Analista D
+INC-0051,painel,Fiscal,Emissão de NF-e,P4,N1,2026-09-19T08:35,2026-09-19T17:52,2026-09,960,557,102,No prazo,0,Incompleto,0,Analista A
+INC-0055,painel,Fiscal,Devolução fiscal,P1,N3,2026-09-22T06:40,2026-09-22T09:17,2026-09,120,157,31,Atrasado,0,Incompleto,1,Analista B
+INC-0057,painel,Fiscal,Integração fiscal,P3,N2,2026-09-23T07:40,2026-09-23T09:32,2026-09,480,112,17,No prazo,0,Completo,0,Analista C
+INC-0060,painel,Fiscal,Emissão de NF-e,P3,N1,2026-09-25T15:15,2026-09-25T16:52,2026-09,480,97,17,No prazo,0,Completo,0,Analista D
+INC-0062,painel,Fiscal,Integração fiscal,P3,N2,2026-10-02T18:15,2026-10-02T20:33,2026-10,480,138,18,No prazo,0,Completo,0,Analista A
+INC-0064,painel,Fiscal,Integração fiscal,P3,N2,2026-10-03T16:25,2026-10-03T23:31,2026-10,480,426,66,No prazo,0,Completo,3,Analista B
+INC-0067,painel,Fiscal,Devolução fiscal,P4,N2,2026-10-05T12:20,2026-10-06T02:41,2026-10,960,861,132,No prazo,0,Incompleto,3,Analista C
+INC-0073,painel,Fiscal,Emissão de NF-e,P3,N1,2026-10-09T07:55,2026-10-09T12:27,2026-10,480,272,56,No prazo,0,Completo,0,Analista D
+INC-0074,painel,Fiscal,Devolução fiscal,P4,N2,2026-10-10T19:50,2026-10-11T02:44,2026-10,960,414,51,No prazo,0,Incompleto,0,Analista A
+INC-0077,painel,Fiscal,Devolução fiscal,P2,N2,2026-10-13T11:10,2026-10-13T12:36,2026-10,240,86,15,No prazo,0,Completo,0,Analista B
+INC-0078,painel,Fiscal,Emissão de NF-e,P2,N1,2026-10-13T11:20,2026-10-13T12:38,2026-10,240,78,8,No prazo,0,Completo,0,Analista C
+INC-0080,painel,Fiscal,Integração fiscal,P3,N2,2026-10-16T06:20,2026-10-16T08:04,2026-10,480,104,12,No prazo,0,Completo,0,Analista D
+INC-0085,painel,Fiscal,Devolução fiscal,P3,N2,2026-10-19T12:55,2026-10-19T23:57,2026-10,480,662,133,Atrasado,0,Incompleto,2,Analista A
+INC-0084,painel,Fiscal,Emissão de NF-e,P3,N1,2026-10-19T15:50,2026-10-19T21:44,2026-10,480,354,48,No prazo,0,Incompleto,0,Analista B
+INC-0087,painel,Fiscal,Integração fiscal,P1,N3,2026-10-22T19:00,2026-10-22T20:50,2026-10,120,110,11,No prazo,0,Completo,0,Analista C
+INC-0088,painel,Fiscal,Emissão de NF-e,P3,N1,2026-10-24T17:40,2026-10-24T20:42,2026-10,480,182,17,No prazo,0,Completo,0,Analista D
