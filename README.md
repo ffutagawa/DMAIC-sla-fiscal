@@ -73,6 +73,10 @@ O notebook grava as figuras em `imagens/` e os números-chave em `analise/result
 - A simulação supõe que um chamado que passa a chegar completo se comporta como os completos de hoje. Ela estima o potencial da melhoria, mas não substitui o piloto.
 - Com cerca de 12 chamados fiscais por mês, três meses de piloto dão poder limitado ao teste estatístico (~55%). Por isso o plano inclui mais três meses de acompanhamento.
 
+## Feito com IA
+
+Este projeto foi feito em conjunto com o **Claude**, assistente de IA da Anthropic. O Claude apoiou a geração da base fictícia, o código da análise, os gráficos, os diagramas BPMN e os documentos.
+
 ## Sobre mim
 
 Analista de Sustentação de TI com atuação em ERP, incidentes, SLAs e GMUDs. Minha formação inclui ITIL® 4, COBIT® 2019, ISO/IEC 27001, Lean Six Sigma Yellow Belt e BPM/BPMN pela ABPMP Brasil.
