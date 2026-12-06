@@ -81,4 +81,4 @@ Este projeto foi feito em conjunto com o **Claude**, assistente de IA da Anthrop
 
 Analista de Sustentação de TI com atuação em ERP, incidentes, SLAs e GMUDs. Minha formação inclui ITIL® 4, COBIT® 2019, ISO/IEC 27001, Lean Six Sigma Yellow Belt e BPM/BPMN pela ABPMP Brasil.
 
-Outros projetos: [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla) · [Portfólio BPMN no Bizagi](https://github.com/ffutagawa/Portifolio-BPMN-Bizagi) · [Projeto de Governança de TI](https://github.com/ffutagawa/Projeto-governanca-ti)
+Outros projetos: [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla) · [Portfólio BPMN no Bizagi](https://github.com/ffutagawa/Portfolio-BPMN-Bizagi) · [Projeto de Governança de TI](https://github.com/ffutagawa/Projeto-governanca-ti)
